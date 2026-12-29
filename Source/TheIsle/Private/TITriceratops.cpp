@@ -1,0 +1,93 @@
+#include "TITriceratops.h"
+#include "Components/SceneComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+
+ATITriceratops::ATITriceratops(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->ImpaleLocation = CreateDefaultSubobject<USceneComponent>(TEXT("ImpaleLocation"));
+    SetNetCullDistanceSquared(3.025e+09f);
+    this->DefaultNetCullDistance = 3.025e+09f;
+    this->GeneralSettings.ClassName = TEXT("Triceratops");
+    this->GeneralSettings.DietType = EDietType::DT_Herbivore;
+    this->GeneralSettings.bIsQuadruped = true;
+    this->GeneralSettings.bIsCeratopsian = true;
+    this->GeneralSettings.bCanGrazeAndMove = true;
+    this->GeneralSettings.bCanImpale = true;
+    this->GeneralSettings.WeightThresholdWhenStung = 180.0f;
+    this->GeneralSettings.WeightThresholdWhenSwarmed = 250.0f;
+    this->GeneralSettings.AdultDietWeightThreshold = 200.0f;
+    this->GeneralSettings.PickableScaleDivider = 350.0f;
+    this->GeneralSettings.PickUpActionMontageDelay = 1.1f;
+    this->GeneralSettings.DeathRefBoneName = TEXT("DinoRef");
+    this->GeneralSettings.DraggedConstraintBoneName = TEXT("DinoSpine04");
+    this->GeneralSettings.MaxPouncers = 6;
+    this->GeneralSettings.MaxGroupSize = 4;
+    this->GeneralSettings.MeshLocationZ = -135.0f;
+    this->GeneralSettings.WaterHeightOffSet = 50.0f;
+    this->GeneralSettings.CarbProportion = 0.0f;
+    this->GeneralSettings.ProteinProportion = 1.0f;
+    this->GeneralSettings.LipidProportion = 0.0f;
+    this->GeneralSettings.HeadTrackingLerpSpeed = 1.8f;
+    this->GeneralSettings.CorpseDisableComponentRadius = 1300.0f;
+    this->GeneralSettings.BaseBleedResist = 0.25f;
+    this->AbilitiesTimesData.DrinkLoopTime = 3.0f;
+    this->AbilitiesTimesData.EatRemoveStartTagTime = 1.5f;
+    this->AbilitiesTimesData.WakeUpEventTime = 3.4f;
+    this->AbilitiesTimesData.WallowEndEventTime = 6.2f;
+    this->AbilitiesTimesData.WallowRemoveStartTagTime = 7.0f;
+    this->AbilitiesTimesData.WallowInsertInterruptBlockTagTime = 25.0f;
+    this->AbilitiesTimesData.SwallowStartTime = 1.15f;
+    this->AbilitiesTimesData.LayEggStartTime = 7.5f;
+    this->AbilitiesTimesData.LayEggTime = 5.5f;
+    this->AbilitiesTimesData.LayEggEndTime = 6.8f;
+    this->AbilitiesTimesData.EggBreakTime = 0.01f;
+    this->AbilitiesTimesData.HatchStandEndTime = 2.1f;
+    this->AbilitiesTimesData.BegEnterTime = 1.7f;
+    this->AbilitiesTimesData.BegConsume = 3.1f;
+    this->AbilitiesTimesData.BegEndTime = 2.2f;
+    this->ProteinSources.Reset();
+    this->ProteinSources.Add(ETIFoodType::Fiddlehead);
+    this->LipidSources.Reset();
+    this->LipidSources.Add(ETIFoodType::Papaya);
+    this->CarbSources.Reset();
+    this->CarbSources.Add(ETIFoodType::VariegatedOrange);
+    this->TerrainPitchLimit_Forward = 40.0f;
+    this->TerrainPitchLimit_Backward = 40.0f;
+    this->FoodType = ETIFoodType::Triceratops;
+    this->FractureSettings.FractureDamageMultiplier = 0.0f;
+    this->FractureSettings.LegsFractureHealthPercentage = 0.15f;
+    this->FractureSettings.bCanFractureHead = false;
+    this->AutosaveRate = 70.66988f;  // UHT_WARN: differs in the --compare-jmap dump (there: 60.404675): randomized by the game at runtime, or build-dependent (e.g. a server build without UI assets)
+    this->CollidersSphereRadius = 40.0f;
+    this->CameraZoomInDistance = 150.0f;
+    this->LeftRightOffsetAmount = 100.0f;
+    this->CameraRestingOffsetZ = -75.0f;
+    this->CameraRestingOffsetInterpSpeed = 150.0f;
+    this->MinCameraDistance = 0.0f;
+    this->MaxCameraDistance = 850.0f;
+    this->CameraOffsetZ = 100.0f;
+    this->CameraZoomedInForward = 310.0f;
+    this->CameraZoomedInUp = 60.0f;
+    this->bHasSubadultStage = true;
+    this->HatchlingGrowthTimeMinutes = 60.0f;
+    this->JuvenileGrowthTimeMinutes = 200.0f;
+    this->SubadultGrowthTimeMinutes = 640.0f;
+    this->AdultGrowthTimeMinutes = 850.0f;
+    this->JuvenileMorphTarget = TEXT("Triceratops_Juv");
+    this->SubadultMorphTarget = TEXT("Triceratops_Sub");
+    this->ElderMorphTarget = TEXT("Triceratops_Elder");
+    this->BiteTraceStartBone = TEXT("DinoHeadSocket");
+    this->BiteTraceEndBone = TEXT("HornAttackSocket");
+    this->BiteTraceTimes.Reset();
+    this->BiteTraceTimes.Add(0.36f);
+    this->BiteTraceTimes.Add(0.42f);
+    this->BiteTraceTimes.Add(0.48f);
+    this->BiteTraceTimes.Add(0.54f);
+    this->BiteTraceTimes.Add(0.6f);
+    this->BiteTraceLength = 200.0f;
+    this->BiteTraceSphereRadius = 125.0f;
+    this->EggClutchSize = 6;
+    this->EggType = ETIEggType::HerbivoreLarge;
+    this->bSpawnNearAbundantFood = true;
+    this->ImpaleLocation->SetupAttachment(GetMesh(), TEXT("PickUpSocketHorns"));
+}
+

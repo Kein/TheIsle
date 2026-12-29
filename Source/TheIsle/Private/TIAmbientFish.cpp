@@ -1,0 +1,95 @@
+#include "TIAmbientFish.h"
+#include "Components/StaticMeshComponent.h"
+#include "Components/ArrowComponent.h"
+#include "Components/SceneComponent.h"
+
+ATIAmbientFish::ATIAmbientFish(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->AmbientFishMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("AmbientFishMesh"));
+    this->FacingArrow = CreateDefaultSubobject<UArrowComponent>(TEXT("FacingArrow"));
+    this->PrimaryActorTick.bAllowTickOnDedicatedServer = true;
+    SetReplicatingMovement(true);
+    GetReplicatedMovement_Mutable().LocationQuantizationLevel = EVectorQuantization::RoundTwoDecimals;
+    GetReplicatedMovement_Mutable().VelocityQuantizationLevel = EVectorQuantization::RoundTwoDecimals;
+    GetReplicatedMovement_Mutable().RotationQuantizationLevel = ERotatorQuantization::ShortComponents;
+    this->NetDormancy = ENetDormancy::DORM_Never;
+    SetNetCullDistanceSquared(100000000.0f);
+    SetNetUpdateFrequency(10.0f);
+    SetMinNetUpdateFrequency(6.0f);
+    this->NetPriority = 1.25f;
+    this->FishAmount = 1;
+    this->FishScaleMin = 0.85f;
+    this->FishScaleMax = 1.15f;
+    this->bHasShadow = false;
+    this->ClassName = TEXT("AmbientFish");
+    this->FishMeshAsset = nullptr;
+    this->CatchBoxExtent = FVector(110.0, 72.0, 42.0);
+    this->CruiseSpeed = 180.0f;
+    this->FleeSpeed = 500.0f;
+    this->FleeSpeedMultiplier = 0.8f;
+    this->FleeDisengageDistance = 2800.0f;
+    this->AccelerationRate = 3.5f;
+    this->SwimTurnResponsiveness = 1.75f;
+    this->FleeAccelerationMultiplier = 3.2f;
+    this->FleeTurnResponsiveness = 2.5f;
+    this->BurstTurnResponsiveness = 3.25f;
+    this->FleeImmediateSpeedFraction = 0.45f;
+    this->FleeBurstRampUpTime = 0.22f;
+    this->FleeBurstSpeed = 1200.0f;
+    this->FleeBurstDurationMin = 0.45f;
+    this->FleeBurstDurationMax = 0.8f;
+    this->FleeBurstDistanceMin = 1800.0f;
+    this->FleeBurstDistanceMax = 3400.0f;
+    this->FleeBurstCooldown = 1.25f;
+    this->DashFatiguePerBurst = 0.15f;
+    this->MinFleeSpeedMultiplierAtMaxFatigue = 0.6f;
+    this->MinBurstSpeedMultiplierAtMaxFatigue = 0.45f;
+    this->FleeSpeedResetDelay = 15.0f;
+    this->AlertCruiseSpeedMultiplier = 1.25f;
+    this->WanderRadius = 2200.0f;
+    this->FleeSearchRadius = 4200.0f;
+    this->PlayerAvoidDistance = 850.0f;
+    this->PlayerInterestDistance = 8500.0f;
+    this->PlayerApproachBias = 0.25f;
+    this->PlayerOrbitDistanceMin = 850.0f;
+    this->PlayerOrbitDistanceMax = 2200.0f;
+    this->RelevanceDistance = 10000.0f;
+    this->DespawnDelaySeconds = 25.0f;
+    this->MinimumWaterDepth = 120.0f;
+    this->SurfaceClearance = 45.0f;
+    this->FloorClearance = 45.0f;
+    this->ReachTargetDistance = 90.0f;
+    this->RepathIntervalMin = 1.4f;
+    this->RepathIntervalMax = 3.2f;
+    this->FleeRepathIntervalMin = 0.65f;
+    this->FleeRepathIntervalMax = 1.2f;
+    this->FleeBurstRepathIntervalMin = 0.8f;
+    this->FleeBurstRepathIntervalMax = 1.15f;
+    this->StalledMovementRepathDelay = 0.14f;
+    this->ArrivalSlowdownDistance = 320.0f;
+    this->MinimumCruiseSpeedMultiplier = 0.55f;
+    this->TurnSpeedReductionMin = 0.68f;
+    this->CruiseSpeedVariation = 0.12f;
+    this->MaximumVisualBankAngle = 12.0f;
+    this->MeshRotationOffset = FRotator(0.0, 0.0, 0.0);
+    this->ClientMovementSmoothingSpeed = 14.0f;
+    this->ClientRotationSmoothingSpeed = 10.0f;
+    this->ClientVelocitySmoothingSpeed = 10.0f;
+    this->ClientPredictionLeadTime = 0.02f;
+    this->ClientMaxPredictionTime = 0.18f;
+    this->ClientSnapDistance = 1000.0f;
+    this->ClientInterpolationBackTime = 0.28f;
+    this->RelevantNetUpdateFrequency = 10.0f;
+    this->IdleNetUpdateFrequency = 3.0f;
+    this->FleeingNetUpdateFrequency = 14.0f;
+    this->RelevantMinNetUpdateFrequency = 6.0f;
+    this->IdleMinNetUpdateFrequency = 1.5f;
+    this->FleeingMinNetUpdateFrequency = 9.0f;
+    this->RelevantServerTickInterval = 0.1f;
+    this->IdleServerTickInterval = 0.25f;
+    this->FleeingServerTickInterval = 0.05f;
+    this->RelevantThreatScanInterval = 0.35f;
+    this->IdleThreatScanInterval = 0.75f;
+    this->AmbientFishMesh->SetupAttachment(GetRootComponent());
+    this->FacingArrow->SetupAttachment(GetRootComponent());
+}
+

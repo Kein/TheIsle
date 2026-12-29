@@ -1,0 +1,73 @@
+#include "TITenontosaurus.h"
+
+ATITenontosaurus::ATITenontosaurus(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    SetNetCullDistanceSquared(2.025e+09f);
+    this->GeneralSettings.ClassName = TEXT("Tenontosaurus");
+    this->GeneralSettings.DietType = EDietType::DT_Herbivore;
+    this->GeneralSettings.bIsQuadruped = true;
+    this->GeneralSettings.bCanGrazeAndMove = true;
+    this->GeneralSettings.WeightThresholdWhenStung = 300.0f;
+    this->GeneralSettings.WeightThresholdWhenSwarmed = 400.0f;
+    this->GeneralSettings.AdultDietWeightThreshold = 292.0f;
+    this->GeneralSettings.PickUpActionMontageDelay = 2.25f;
+    this->GeneralSettings.MaxPouncers = 6;
+    this->GeneralSettings.MaxGroupSize = 8;
+    this->GeneralSettings.MeshLocationZ = -93.0f;
+    this->GeneralSettings.WaterHeightOffSet = 35.0f;
+    this->GeneralSettings.CarbProportion = 1.0f;
+    this->GeneralSettings.ProteinProportion = 0.0f;
+    this->GeneralSettings.LipidProportion = 0.0f;
+    this->GeneralSettings.HeadTrackingLerpSpeed = 2.12f;
+    this->GeneralSettings.CorpseDisableComponentRadius = 1250.0f;
+    this->AttackCooldown = 0.1f;
+    this->AbilitiesTimesData.DrinkLoopTime = 2.75f;
+    this->AbilitiesTimesData.EatRemoveStartTagTime = 2.2f;
+    this->AbilitiesTimesData.WallowEndEventTime = 1.85f;
+    this->AbilitiesTimesData.WallowRemoveStartTagTime = 4.1f;
+    this->AbilitiesTimesData.WallowInsertInterruptBlockTagTime = 10.1f;
+    this->AbilitiesTimesData.SwallowStartTime = 1.5f;
+    this->AbilitiesTimesData.LayEggStartTime = 1.5f;
+    this->AbilitiesTimesData.LayEggTime = 4.9f;
+    this->AbilitiesTimesData.LayEggEndTime = 1.3f;
+    this->AbilitiesTimesData.EggBreakTime = 0.01f;
+    this->AbilitiesTimesData.HatchStandEndTime = 2.1f;
+    this->AbilitiesTimesData.BegEnterTime = 0.2f;
+    this->AbilitiesTimesData.BegConsume = 5.1f;
+    this->AbilitiesTimesData.BegEndTime = 0.2f;
+    this->ProteinSources.Reset();
+    this->ProteinSources.Add(ETIFoodType::WildPotatoRoot);
+    this->LipidSources.Reset();
+    this->LipidSources.Add(ETIFoodType::RadishRoot);
+    this->CarbSources.Reset();
+    this->CarbSources.Add(ETIFoodType::MountainAsh);
+    this->TerrainPitchLimit_Forward = 40.0f;
+    this->TerrainPitchLimit_Backward = 40.0f;
+    this->FoodType = ETIFoodType::Tenontosaurus;
+    this->FractureSettings.FractureDamageMultiplier = 0.0f;
+    this->FractureSettings.LegsFractureHealthPercentage = 0.15f;
+    this->AutosaveRate = 84.85f;  // UHT_WARN: differs in the --compare-jmap dump (there: 101.02054): randomized by the game at runtime, or build-dependent (e.g. a server build without UI assets)
+    this->CollidersSphereRadius = 27.0f;
+    this->CameraZoomInDistance = 120.0f;
+    this->LeftRightOffsetAmount = 45.0f;
+    this->CameraRestingOffsetZ = -50.0f;
+    this->CameraRestingOffsetInterpSpeed = 100.0f;
+    this->MinCameraDistance = 0.0f;
+    this->MaxCameraDistance = 700.0f;
+    this->CameraOffsetZ = 60.0f;
+    this->CameraZoomedInForward = 180.0f;
+    this->CameraZoomedInUp = 20.0f;
+    this->HatchlingGrowthTimeMinutes = 20.0f;
+    this->JuvenileGrowthTimeMinutes = 90.0f;
+    this->SubadultGrowthTimeMinutes = 200.0f;
+    this->AdultGrowthTimeMinutes = 230.0f;
+    this->JuvenileMorphTarget = TEXT("Tenontosaurus_Juvenile_Morph");
+    this->ElderMorphTarget = TEXT("Tenontosaurus_Elder_Master");
+    this->BiteTraceTimes.Reset();
+    this->BiteTraceTimes.Add(0.18f);
+    this->BiteTraceTimes.Add(0.24f);
+    this->BiteTraceTimes.Add(0.3f);
+    this->BiteTraceSphereRadius = 45.0f;
+    this->EggClutchSize = 6;
+    this->EggType = ETIEggType::HerbivoreMedium;
+}
+

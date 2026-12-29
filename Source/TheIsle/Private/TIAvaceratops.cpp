@@ -1,0 +1,92 @@
+#include "TIAvaceratops.h"
+#include "Components/SceneComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+
+ATIAvaceratops::ATIAvaceratops(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->ImpaleLocation = CreateDefaultSubobject<USceneComponent>(TEXT("ImpaleLocation"));
+    SetNetCullDistanceSquared(2.025e+09f);
+    this->GeneralSettings.ClassName = TEXT("Avaceratops");
+    this->GeneralSettings.DietType = EDietType::DT_Herbivore;
+    this->GeneralSettings.bIsQuadruped = true;
+    this->GeneralSettings.bIsCeratopsian = true;
+    this->GeneralSettings.bCanGrazeAndMove = true;
+    this->GeneralSettings.bCanImpale = true;
+    this->GeneralSettings.WeightThresholdWhenStung = 500.0f;
+    this->GeneralSettings.WeightThresholdWhenSwarmed = 700.0f;
+    this->GeneralSettings.AdultDietWeightThreshold = 500.0f;
+    this->GeneralSettings.PickableScaleDivider = 350.0f;
+    this->GeneralSettings.PickUpActionMontageDelay = 1.7f;
+    this->GeneralSettings.DraggedConstraintBoneName = TEXT("DinoSpine03");
+    this->GeneralSettings.PickupSimulationBoneName = TEXT("DinoSpine00");
+    this->GeneralSettings.MaxPouncers = 6;
+    this->GeneralSettings.MaxGroupSize = 6;
+    this->GeneralSettings.MeshLocationZ = -99.0f;
+    this->GeneralSettings.WaterHeightOffSet = 40.0f;
+    this->GeneralSettings.CarbProportion = 0.0f;
+    this->GeneralSettings.ProteinProportion = 1.0f;
+    this->GeneralSettings.LipidProportion = 0.0f;
+    this->GeneralSettings.HeadTrackingLerpSpeed = 2.0f;
+    this->GeneralSettings.CorpseDisableComponentRadius = 800.0f;
+    this->GeneralSettings.BaseBleedResist = 0.25f;
+    this->AbilitiesTimesData.DrinkLoopTime = 3.6f;
+    this->AbilitiesTimesData.EatRemoveStartTagTime = 0.85f;
+    this->AbilitiesTimesData.WakeUpEventTime = 1.4f;
+    this->AbilitiesTimesData.WallowEndEventTime = 4.5f;
+    this->AbilitiesTimesData.WallowRemoveStartTagTime = 2.31f;
+    this->AbilitiesTimesData.WallowInsertInterruptBlockTagTime = 20.0f;
+    this->AbilitiesTimesData.SwallowStartTime = 0.9f;
+    this->AbilitiesTimesData.LayEggStartTime = 3.3f;
+    this->AbilitiesTimesData.LayEggTime = 2.6f;
+    this->AbilitiesTimesData.LayEggEndTime = 3.3f;
+    this->AbilitiesTimesData.EggBreakTime = 0.01f;
+    this->AbilitiesTimesData.HatchEndTime = 0.9f;
+    this->AbilitiesTimesData.HatchStandEndTime = 3.25f;
+    this->AbilitiesTimesData.BegEnterTime = 0.6f;
+    this->AbilitiesTimesData.BegConsume = 3.6f;
+    this->AbilitiesTimesData.BegEndTime = 0.75f;
+    this->ProteinSources.Reset();
+    this->ProteinSources.Add(ETIFoodType::Fireweed);
+    this->LipidSources.Reset();
+    this->LipidSources.Add(ETIFoodType::Cashew);
+    this->CarbSources.Reset();
+    this->CarbSources.Add(ETIFoodType::Marigold);
+    this->BlockedSources.Reset();
+    this->BlockedSources.Add(ETIFoodType::Dulse);
+    this->TerrainPitchLimit_Forward = 40.0f;
+    this->TerrainPitchLimit_Backward = 40.0f;
+    this->FoodType = ETIFoodType::Avaceratops;
+    this->FractureSettings.FractureDamageMultiplier = 0.0f;
+    this->FractureSettings.LegsFractureHealthPercentage = 0.15f;
+    this->FractureSettings.bCanFractureHead = false;
+    this->AutosaveRate = 91.84118f;  // UHT_WARN: differs in the --compare-jmap dump (there: 74.78805): randomized by the game at runtime, or build-dependent (e.g. a server build without UI assets)
+    this->CollidersSphereRadius = 35.0f;
+    this->CameraZoomInDistance = 120.0f;
+    this->LeftRightOffsetAmount = 35.0f;
+    this->CameraRestingOffsetZ = -50.0f;
+    this->CameraRestingOffsetInterpSpeed = 100.0f;
+    this->MinCameraDistance = 0.0f;
+    this->MaxCameraDistance = 520.0f;
+    this->CameraOffsetZ = 70.0f;
+    this->CameraZoomedInForward = 130.0f;
+    this->CameraZoomedInUp = 100.0f;
+    this->HatchlingGrowthTimeMinutes = 45.0f;
+    this->JuvenileGrowthTimeMinutes = 90.0f;
+    this->SubadultGrowthTimeMinutes = 140.0f;
+    this->AdultGrowthTimeMinutes = 190.0f;
+    this->JuvenileMorphTarget = TEXT("Avaceratops_Juvenile_Morph");
+    this->ElderMorphTarget = TEXT("Avaceratops_Elder_Master");
+    this->BiteTraceStartBone = TEXT("DinoSpine03");
+    this->BiteTraceEndBone = TEXT("HornAttackSocket");
+    this->BiteTraceTimes.Reset();
+    this->BiteTraceTimes.Add(0.24f);
+    this->BiteTraceTimes.Add(0.3f);
+    this->BiteTraceTimes.Add(0.36f);
+    this->BiteTraceTimes.Add(0.42f);
+    this->BiteTraceTimes.Add(0.48f);
+    this->BiteTraceLength = 150.0f;
+    this->BiteTraceSphereRadius = 60.0f;
+    this->EggClutchSize = 6;
+    this->EggType = ETIEggType::HerbivoreMedium;
+    this->ImpaleLocation->SetupAttachment(GetMesh(), TEXT("PickUpSocketHorns"));
+}
+

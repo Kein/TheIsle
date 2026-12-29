@@ -1,0 +1,35 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Syk Mesh-Surgery Toolkit",
+	"Description": "Skeletal Mesh Slicing, Procedural Capping, Rigging and Skinning Tools",
+	"Category": "Mesh Tools",
+	"CreatedBy": "Stacey Denman",
+	"CreatedByURL": "",
+	"DocsURL": "https://github.com/SykEnterprizes/SkelMeshSliceTool_Docs/tree/main",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"SupportedTargetPlatforms": [
+		"Win64",
+		"Linux"
+	],
+	"Modules": [
+		{
+			"Name": "ModularCharacterRuntime",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ProceduralMeshComponent",
+			"Enabled": true
+		},
+		{
+			"Name": "EditorScriptingUtilities",
+			"Enabled": true
+		}
+	]
+}
