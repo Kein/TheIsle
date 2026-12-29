@@ -57,10 +57,6 @@
 			"Enabled": true
 		},
 		{
-			"Name": "JsonAsAsset",
-			"Enabled": true
-		},
-		{
 			"Name": "ProceduralMeshComponent",
 			"Enabled": true
 		},
